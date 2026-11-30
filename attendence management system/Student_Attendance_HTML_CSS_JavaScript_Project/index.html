@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AttendEase | Student Attendance Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">SA</span><span>Attend<span class="accent">Ease</span><small>STUDENT MANAGEMENT</small></span></a>
+    <nav>
+      <button class="nav-link active" data-page="dashboard">▦ <span>Dashboard</span></button>
+      <button class="nav-link" data-page="students">♙ <span>Students</span></button>
+      <button class="nav-link" data-page="attendance">✓ <span>Attendance</span></button>
+      <button class="nav-link" data-page="reports">▤ <span>Reports</span></button>
+    </nav>
+    <div class="side-bottom">
+      <div class="user-chip"><div class="avatar">S</div><div><b>SAUDMIYA</b><small>College Project</small></div></div>
+      <button class="logout" id="resetData">↻ Reset demo data</button>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <button class="mobile-menu" id="menuToggle" aria-label="Toggle menu">☰</button>
+      <div><span class="eyebrow">STUDENT ATTENDANCE SYSTEM</span><h2 id="pageTitle">Overview</h2></div>
+      <div class="top-right"><span class="live-dot"></span> Browser App</div>
+    </header>
+
+    <section class="page active" id="dashboard">
+      <div class="welcome-row"><div><h1>Attendance overview <span>✦</span></h1><p>Track student records and daily class attendance.</p></div><button class="btn primary" data-go="attendance">＋ Mark attendance</button></div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-icon purple">♙</div><span>Total students</span><strong id="totalStudents">0</strong><small>Registered in this browser</small></article>
+        <article class="stat-card"><div class="stat-icon cyan">✓</div><span>Marked today</span><strong id="markedToday">0</strong><small id="todayLabel"></small></article>
+        <article class="stat-card"><div class="stat-icon green">◉</div><span>Present today</span><strong id="presentToday">0</strong><small>Saved present entries</small></article>
+        <article class="stat-card"><div class="stat-icon orange">％</div><span>Minimum target</span><strong>75%</strong><small>Attendance threshold</small></article>
+      </div>
+      <section class="panel"><div class="panel-head"><div><h3>Attendance summary</h3><p>Overall student attendance performance.</p></div><button class="text-link" data-go="reports">View reports →</button></div>
+        <div class="table-wrap"><table><thead><tr><th>ROLL NO.</th><th>STUDENT</th><th>CLASS</th><th>TOTAL DAYS</th><th>PRESENT</th><th>ATTENDANCE</th></tr></thead><tbody id="dashboardRows"></tbody></table></div>
+      </section>
+    </section>
+
+    <section class="page" id="students">
+      <div class="welcome-row"><div><h1>Student directory</h1><p>Add, view and manage registered students.</p></div><span class="count-pill" id="studentCount">0 students</span></div>
+      <section class="panel form-panel"><div class="panel-head"><div><h3>Add new student</h3><p>Enter the student's basic information.</p></div></div>
+        <form id="studentForm" class="student-form">
+          <div><label for="rollNo">Roll number</label><input id="rollNo" placeholder="e.g. IT2026001" required></div>
+          <div><label for="studentName">Student name</label><input id="studentName" placeholder="Full name" required></div>
+          <div><label for="className">Class / Branch</label><input id="className" placeholder="e.g. B.Tech IT" required></div>
+          <button class="btn primary">＋ Add student</button>
+        </form>
+      </section>
+      <section class="panel"><div class="panel-head"><div><h3>All students</h3><p>Search or manage the student list.</p></div><input id="studentSearch" class="search-input" placeholder="Search students..."></div>
+        <div class="table-wrap"><table><thead><tr><th>ROLL NO.</th><th>STUDENT NAME</th><th>CLASS</th><th>ACTION</th></tr></thead><tbody id="studentRows"></tbody></table></div>
+      </section>
+    </section>
+
+    <section class="page" id="attendance">
+      <div class="welcome-row"><div><h1>Mark attendance</h1><p>Select a date and set each student's attendance status.</p></div></div>
+      <section class="panel"><div class="date-toolbar"><label for="attendanceDate">Attendance date</label><input type="date" id="attendanceDate"><span class="hint">Choose Present or Absent for each student.</span></div>
+        <div class="table-wrap"><table><thead><tr><th>ROLL NO.</th><th>STUDENT</th><th>CLASS</th><th>STATUS</th></tr></thead><tbody id="attendanceRows"></tbody></table></div>
+        <div class="table-actions"><span class="hint" id="attendanceCount">0 student records</span><button class="btn primary" id="saveAttendance">Save attendance ✓</button></div>
+      </section>
+    </section>
+
+    <section class="page" id="reports">
+      <div class="welcome-row"><div><h1>Attendance reports</h1><p>Review attendance percentages and identify students below 75%.</p></div><button class="btn primary" id="exportCsv">↓ Export CSV</button></div>
+      <section class="panel"><div class="panel-head"><div><h3>Student attendance report</h3><p>Calculated from saved attendance records.</p></div><input id="reportSearch" class="search-input" placeholder="Search report..."></div>
+        <div class="table-wrap"><table><thead><tr><th>ROLL NO.</th><th>STUDENT</th><th>CLASS</th><th>TOTAL DAYS</th><th>PRESENT</th><th>ATTENDANCE %</th><th>STATUS</th></tr></thead><tbody id="reportRows"></tbody></table></div>
+      </section>
+    </section>
+    <footer class="footer">SAUDMIYA · Student Attendance Management System <span>HTML · CSS · JavaScript</span></footer>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
