@@ -1,0 +1,5 @@
+# Plain HTML/CSS/JavaScript site: no framework, package manager or build step.
+# The site lives in a nested folder, so publish that folder directly.
+[build]
+  command = ""
+  publish = "attendence management system/Student_Attendance_HTML_CSS_JavaScript_Project"
